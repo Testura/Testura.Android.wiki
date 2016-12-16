@@ -4,8 +4,9 @@ Access the settings service through the device class, for example:
 device.Settings.Wifi(State.Enable);
 ```
 
-## All available adb methods
+## All available settings methods
 
+```c#
 /// <summary>
 /// Enable or disable wifi
 /// </summary>
