@@ -5,6 +5,8 @@ Ui extensions is a way to hijack the UIService so *before* we look for element x
 ```c#
     public class UiLoadingExtension : IUiExtension
     {
+        // A flag to temporary stop this extension 
+        private bool _waiting;
         private readonly With _loadingWith;
 
         private UiLoadingExtension()
@@ -22,8 +24,10 @@ Ui extensions is a way to hijack the UIService so *before* we look for element x
 
         private void WaitForLoading(IList<Node> nodes, IAndroidDevice device)
         {
+            _waiting = true;
             var loading = device.Ui.CreateUiObject(_loadingWith);
             loading.IsHidden(180);
+            _waiting = false;
         }
     }
 ```
