@@ -1,6 +1,6 @@
 Ui extensions is a way to hijack the UIService so *before* we look for element x we do y. An example of this could be looking for dialogs, error message or loading bars.
 
-# Example when always want to wait for a loading bar to disappear
+# Example when we always want to wait for a loading bar to disappear
 
 ```c#
     public class UiLoadingExtension : IUiExtension
