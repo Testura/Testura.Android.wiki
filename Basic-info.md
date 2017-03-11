@@ -37,10 +37,10 @@ var uiObject = device.Ui.CreateUiObject(With.Index(1), With.ContentDesc("desc"))
 
 ```c#
 // Click on ui object
-uiObject.Click();
+uiObject.Tap();
 
 // Send input to ui object
-uiObject.SendKeys("text");
+uiObject.InputText("text");
 
 // Check if ui object is visible
 uiObject.IsVisible();
