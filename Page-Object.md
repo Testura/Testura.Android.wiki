@@ -78,9 +78,9 @@ public class LoginView : FacebookView
 	public MainView Login(string username, string password)
 	{
 		Exist();
-		_usernameTextbox.SendKeys(username);
-		_passwordTexbox.SendKeys(password);
-		_loginButton.Click();
+		_usernameTextbox.InputText(username);
+		_passwordTexbox.InputText(password);
+		_loginButton.Tap();
 		if (_errorLabel.IsVisible())
 		{
 			throw new LoginException($"Failed to login, error: {_errorLabel.Values().Text}");
