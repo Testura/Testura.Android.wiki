@@ -8,44 +8,44 @@ device.Interaction.Swipe(SwipeDirections.Up, 1000);
 
 ```c#
 /// <summary>
-/// Performe a swipe motion on the screen.
+/// Perform a swipe motion on the screen.
 /// </summary>
 /// <param name="fromX">Start x position on screen</param>
 /// <param name="fromY">Start y position on screen</param>
 /// <param name="toX">Final x position on screen</param>
 /// <param name="toY">Final y position on screen</param>
-/// <param name="duration">Duration of the swipe in miliseconds</param>
+/// <param name="duration">Duration of the swipe in milliseconds</param>
 void Swipe(int fromX, int fromY, int toX, int toY, int duration);
 
 /// <summary>
 /// Swipe from one edge of the screen to another.
 /// </summary>
 /// <param name="swipeDirection">Direction to swipe</param>
-/// <param name="duration">Duration of the swipe in muliseconds</param>
+/// <param name="duration">Duration of the swipe in milliseconds</param>
 void Swipe(SwipeDirections swipeDirection, int duration);
 
 /// <summary>
-/// Click in the center of a node.
+/// Tap in the center of a node.
 /// </summary>
 /// <param name="node">Node to click on</param>
-void Click(Node node);
+void Tap(Node node);
 
 /// <summary>
-/// Click on an x and y position of the screen.
+/// Tap on an x and y position of the screen.
 /// </summary>
 /// <param name="x">The x position</param>
 /// <param name="y">The y position</param>
-void Click(int x, int y);
+void Tap(int x, int y);
 
 /// <summary>
-/// Send keys to a input (text) field.
+/// Input text into the selected node
 /// </summary>
-/// <param name="text">Input to field</param>
-void SendKeys(string text);
+/// <param name="text">The text to input into the selected node</param>
+void InputText(string text);
 
 /// <summary>
-/// Send a key event to the device.
+/// Input key event to the device
 /// </summary>
-/// <param name="keyevent">Selected key event to send to the device</param>
-void SendInputKeyEvent(Keyevents keyevent);
+/// <param name="keyEvent">Selected key event to send to the device</param>
+void InputKeyEvent(KeyEvents keyEvent);
 ```
