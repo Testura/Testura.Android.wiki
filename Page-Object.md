@@ -90,6 +90,33 @@ public class LoginView : FacebookView
 }
 ```
 
+**Note**: It is also possible to create the UI objects through attributes, for example: 
+
+```c#
+public class LoginView : FacebookView
+{
+        [Create(with: AttributeTags.ResourceId, value: "somethingUniqueOnView")]
+	private readonly UiObject _id;
+
+        [Create(with: AttributeTags.ResourceId, value: "usernameId")]
+	private readonly UiObject _usernameTextbox;
+
+        [Create(with: AttributeTags.ResourceId, value: "passwordId")]
+	private readonly UiObject _passwordTexbox;
+
+        [Create(with: AttributeTags.ResourceId, value: "loginButtonId")]
+	private readonly UiObject _loginButton;
+
+        [Create(with: AttributeTags.ResourceId, value: "errorLabelId")]
+	private readonly UiObject _errorLabel;
+
+	public LoginView(IFacebookApplicationViews facebookApplicationViews, IAndroidDevice device) : base(facebookApplicationViews, device)
+	{
+	}
+   ...
+}
+```
+
 #### Main
 ```c#
 public class MainView : FacebookView
