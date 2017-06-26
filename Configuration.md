@@ -45,15 +45,14 @@ public int DumpTries { get; set; }
 
 ## Server APK 
 
-Testura requires two jars for ui dumping and one optional apk for changing settings. Testura will install all automatically if you leave `ShouldInstallDependencies` as true. But it is also possible to install them manually. 
+Testura requires two APKs for dumping and changing settings. Testura will install all automatically if you leave `ShouldInstallDependencies` as true. But it is also possible to install them manually. 
 
 First download all from https://github.com/Testura/Testura.Android/tree/master/src/Testura.Android/Dependencies, then install them like this:
 
 ```c#
 
-$ adb install "local/path/to/testura-helper.apk"
-$ adb push "local/path/to/uiautomator-stub-bundle.jar" "/data/local/tmp/"
-$ adb push "local/path/to/uiautomator-stub.jar" "/data/local/tmp/"
+$ adb install "local/path/to/Testura.Android.Server.apk"
+$ adb install "local/path/to/Testura.Android.Server-UiAutomator.apk"
 
 ```
 
