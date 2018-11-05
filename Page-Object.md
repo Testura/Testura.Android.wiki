@@ -51,19 +51,23 @@ We can then use this view class to create two example views(**Note: all ids are 
 ```c#
 public class LoginView : FacebookView
 {
+        [MapUiObject(ResourceId = "somethingUniqueOnView")]
 	private readonly UiObject _id;
+
+        [MapUiObject(ResourceId = "usernameId")]
 	private readonly UiObject _usernameTextbox;
+
+        [MapUiObject(ResourceId = "passwordId")]
 	private readonly UiObject _passwordTexbox;
+
+        [MapUiObject(ResourceId = "loginButtonId")]
 	private readonly UiObject _loginButton;
+
+        [MapUiObject(ResourceId = "errorLabelId")]
 	private readonly UiObject _errorLabel;
 
 	public LoginView(IFacebookApplicationViews facebookApplicationViews, IAndroidDevice device) : base(facebookApplicationViews, device)
 	{
-		_id = device.Ui.CreateUiObject(With.ResourceId("somethingUniqueOnView"));
-		_usernameTextbox = device.Ui.CreateUiObject(With.ResourceId("usernameId"));
-		_passwordTexbox = device.Ui.CreateUiObject(With.ResourceId("passwordId"));
-		_loginButton = device.Ui.CreateUiObject(With.ResourceId("loginButtonId"));
-		_errorLabel = device.Ui.CreateUiObject(With.ResourceId("errorLabelId"));
 	}
 
 	public LoginView Exist()
@@ -87,33 +91,6 @@ public class LoginView : FacebookView
 		}
 		return FacebookApplicationViews.MainView;
 	}
-}
-```
-
-**Note**: It is also possible to create the UI objects through attributes, for example: 
-
-```c#
-public class LoginView : FacebookView
-{
-        [Create(with: AttributeTags.ResourceId, value: "somethingUniqueOnView")]
-	private readonly UiObject _id;
-
-        [Create(with: AttributeTags.ResourceId, value: "usernameId")]
-	private readonly UiObject _usernameTextbox;
-
-        [Create(with: AttributeTags.ResourceId, value: "passwordId")]
-	private readonly UiObject _passwordTexbox;
-
-        [Create(with: AttributeTags.ResourceId, value: "loginButtonId")]
-	private readonly UiObject _loginButton;
-
-        [Create(with: AttributeTags.ResourceId, value: "errorLabelId")]
-	private readonly UiObject _errorLabel;
-
-	public LoginView(IFacebookApplicationViews facebookApplicationViews, IAndroidDevice device) : base(facebookApplicationViews, device)
-	{
-	}
-   ...
 }
 ```
 
