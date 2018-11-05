@@ -200,3 +200,40 @@ class LoginTest
 	}
 }
 ```
+
+## Addtional validation on view
+
+Usually people validate the view by: 
+
+* Creating new validation methods on the view 
+* Adding properties or methods to grab values from the view 
+
+We recommend that you instead create separate validation classes that implement the IAndroidValidation<> interface. For example: 
+
+```c#
+    public class LoginViewErrorValidation : IAndroidViewValidation<LoginView>
+    {
+        private readonly string _expectedText;
+
+        public LoginViewControlTypeValidation(string expectedText)
+        {
+            _expectedText = expectedText;
+        }
+
+        public void Validate(IAndroidDevice device, LoginView view)
+        {
+            Assert.AreEqual(_expectedText, view.SomeControl.First().Text, "Wrong value");
+        }
+    }
+```
+
+And the create a new method on your view:
+
+```c#
+        public void ValidateView(IAndroidViewValidation<LoginView> validations) 
+        {
+            Validate(validations);
+        }
+```
+
+This helps you seperate validation from the view.
