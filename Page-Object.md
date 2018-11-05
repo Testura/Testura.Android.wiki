@@ -236,4 +236,4 @@ And the create a new method on your view:
         }
 ```
 
-This helps you seperate validation from the view.
+This helps you separate validation from the view.
